@@ -1,13 +1,39 @@
+import { useEffect } from "react";
+import { useNavigate } from "react-router";
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { redirect } from "react-router";
+import { getAuthUserFromRequest, getAuthUser } from "../lib/auth";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "MediAid Admin" },
+    { name: "description", content: "Welcome to MediAid Admin" },
   ];
 }
 
+export async function loader({ request }: Route.LoaderArgs) {
+  const user = getAuthUserFromRequest(request);
+  
+  if (!user) {
+    const url = new URL(request.url);
+    const redirectTo = url.pathname + url.search;
+    return redirect(`/sign-in?redirect=${encodeURIComponent(redirectTo)}`);
+  }
+  
+  return null;
+}
+
 export default function Home() {
-  return <Welcome />;
+  const navigate = useNavigate();
+
+  // Client-side guard as backup
+  useEffect(() => {
+    const user = getAuthUser();
+    if (!user) {
+      const currentPath = window.location.pathname + window.location.search;
+      navigate(`/sign-in?redirect=${encodeURIComponent(currentPath)}`, { replace: true });
+    }
+  }, [navigate]);
+
+  return <div>Home</div>;
 }
