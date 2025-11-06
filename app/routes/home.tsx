@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import type { Route } from "./+types/home";
 import { redirect } from "react-router";
 import { getAuthUserFromRequest, getAuthUser } from "../lib/auth";
+import Navbar from "../components/navbar";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -35,5 +36,12 @@ export default function Home() {
     }
   }, [navigate]);
 
-  return <div>Home</div>;
+  return (
+    <div className="flex min-h-screen">
+      <Navbar />
+      <main className="flex-1 ml-16 p-8">
+        <div>Home</div>
+      </main>
+    </div>
+  );
 }

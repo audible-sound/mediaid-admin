@@ -1,7 +1,6 @@
 import axios, { type AxiosInstance, AxiosError } from "axios";
 import { getAccessToken, clearAuthUser } from "./auth";
 
-// You can configure this via environment variables
 const API_BASE_URL = "http://localhost:5100/api";
 
 export interface ApiError {

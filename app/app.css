@@ -6,12 +6,3 @@
   --color-primary-purple: #7091E6;
   --color-secondary-purple: #EDE8F5;
 }
-
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
-
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
-}
