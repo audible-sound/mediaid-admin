@@ -40,8 +40,7 @@ export default function SignIn() {
     setIsLoading(true);
 
     try {
-      console.log(password, email);
-      const response = await apiClient.post("/Auth/admin/login", {
+      const response = await apiClient.post("/auth/admin/login", {
         email,
         password,
       });

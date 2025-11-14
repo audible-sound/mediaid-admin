@@ -1,7 +1,8 @@
 import axios, { type AxiosInstance, AxiosError } from "axios";
 import { getAccessToken, clearAuthUser } from "./auth";
+import { navigate } from "./navigation";
 
-const API_BASE_URL = "http://localhost:5100/api";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export interface ApiError {
   message: string;
@@ -35,15 +36,13 @@ export function createApiClient(): AxiosInstance {
     (response) => response,
     (error: AxiosError) => {
       if (error.response?.status === 401) {
-        const isLoginRequest = error.config?.url?.includes("/Auth/admin/login");
+        const isLoginRequest = error.config?.url?.includes("/auth/admin/login");
         const isOnSignInPage = typeof window !== "undefined" && window.location.pathname === "/sign-in";
         
         // relocate to sign when the page is not loaded yet
         if (!isLoginRequest && !isOnSignInPage) {
           clearAuthUser();
-          if (typeof window !== "undefined") {
-            window.location.href = "/sign-in";
-          }
+          navigate("/sign-in", { replace: true });
         }
       }
       return Promise.reject(error);

@@ -5,11 +5,14 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useNavigate,
 } from "react-router";
+import { useEffect } from "react";
 
 import type { Route } from "./+types/root";
 import { Provider } from "react-redux";
 import { store } from "./store/store";
+import { setNavigate } from "./lib/navigation";
 import "./app.css";
 
 // Import fonts
@@ -45,6 +48,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Initialize navigation utility for use outside React components
+    setNavigate(navigate);
+  }, [navigate]);
+
   return (
     <Provider store={store}>
       <Outlet />
